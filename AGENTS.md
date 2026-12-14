@@ -3,7 +3,7 @@
 
 ## becap
 
-App iOS de défis entre amis : on crée un défi (sport, dessin, lecture…), on invite des proches et chacun poste chaque jour une preuve en photo ou vidéo. SwiftUI + Firebase (Auth, Firestore, Storage, Cloud Functions) + OneSignal pour les push. La planification BMAD vit dans `_bmad-output/` ; le cadrage de la v1 est dans `_bmad-output/notes/2026-12-14-cadrage-v1.md`.
+App iOS de défis entre amis : on crée un défi (sport, dessin, lecture…), on invite des proches et chacun poste chaque jour une preuve en photo ou vidéo. SwiftUI + Firebase (Auth, Firestore, Storage, Cloud Functions) + OneSignal pour les push. La planification BMAD vit dans `_bmad-output/` ; le travail de la v1 est dans `_bmad-output/initiative-v1-app-store/`, dont le cadrage dans `notes/2026-12-14-cadrage-v1.md`.
 
 ## Règles
 

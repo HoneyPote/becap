@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brief produit becap v1</title>
+<meta name="claude:search" content="Brief produit d'une app iOS de défis quotidiens entre proches, pour sa première version App Store. On y lit le problème, la solution, le public, les conditions de sortie, le périmètre et la vision, autour d'une grille de 30 jours où un groupe coche ses preuves. Page bleue et sable, façon fiche produit.">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b111a);--ink:light-dark(#0f1722,#e9eef5);--mute:light-dark(#4a5666,#a5b1c0);
+--blue:light-dark(#2f68a8,#1e4c80);--blueInk:#ffffff;--sand:light-dark(#efe3c8,#2a2519);--sandInk:light-dark(#2b2414,#f1e6cc);
+--pink:light-dark(#e2457f,#ff8fb4);--line:light-dark(#dfe4ea,#243142);--off:light-dark(#d7e2ef,#1a2a3d);--on:#ffb5cf}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;letter-spacing:-.01em;line-height:1.05;margin:0}
+h1{font-weight:800;font-size:clamp(34px,5vw,52px)}
+h2{font-weight:800;font-size:clamp(26px,3.2vw,36px);margin-bottom:18px}
+h3{font-weight:800;font-size:19px;margin-bottom:8px}
+p{margin:0 0 12px;max-width:68ch}
+ul{margin:0;padding-left:20px}li{margin-bottom:6px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.hero{background:var(--blue);color:var(--blueInk)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.meta{font-size:14px;opacity:.85;margin-bottom:14px}
+.lead{font-size:clamp(18px,1.8vw,21px);margin:18px 0}
+.todo{background:rgba(255,255,255,.12);border-radius:12px;padding:14px 16px;font-size:15.5px}
+.todo b{color:var(--on)}
+.grid{background:rgba(0,0,0,.18);border-radius:16px;padding:18px}
+.row{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:10px;margin-bottom:8px}
+.who{font-size:13px;font-weight:600}
+.days{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:3px}
+.d{aspect-ratio:1;border-radius:3px;background:rgba(255,255,255,.16)}
+.d.p{background:#fff}.d.j{background:var(--on)}.d.r{background:transparent;outline:2px solid var(--on);outline-offset:-2px}
+.cap{font-size:13px;opacity:.85;margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 16px}
+.cap i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px)}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14.5px;font-weight:600;padding:10px 12px;border-radius:8px}
+nav a:hover,nav a:focus-visible{background:var(--off);outline:none}
+@media(max-width:900px){nav{position:static}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
+.sand{background:var(--sand);color:var(--sandInk)}
+.gate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--bg);color:var(--ink);border-radius:14px;padding:20px}
+.card li::marker{color:var(--pink)}
+.scope{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:16px}
+.col{border-top:4px solid var(--blue);padding-top:14px}
+.col.h{border-color:var(--mute)}
+.new{color:var(--pink);font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:8px}
+.step{background:var(--off);border-radius:12px;padding:16px}
+.step b{display:block;font-family:inherit;font-size:17px;margin-bottom:4px}
+.step.now{background:var(--blue);color:#fff}
+.step small{font-size:13px;opacity:.85}
+.q li{margin-bottom:10px}
+footer{font-size:13.5px;color:var(--mute);border-top:1px solid var(--line)}
+code{font-size:13.5px;overflow-wrap:anywhere}
+@media(max-width:860px){.hero .in,.two,.gate,.scope,.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="in">
+    <div>
+      <div class="meta">Brief produit · Initiative v1 App Store · Version finale · 14 décembre 2026</div>
+      <h1>becap v1 : un salon pour tenir un défi à plusieurs</h1>
+      <p class="lead">Un petit groupe de proches se lance un défi quotidien à durée fixe. Chacun poste sa preuve chaque jour, on se relance, on discute, et un récap récompense la fin. La v1 sort quand elle est prête techniquement et sécurisée.</p>
+      <div class="todo"><b>À faire ensuite :</b> trancher les quatre questions ouvertes dans le PRD de l'initiative, puis découper en epics et en stories.</div>
+    </div>
+    <figure class="grid" aria-label="Exemple de défi de 30 jours pour quatre amis">
+      <div id="rows"></div>
+      <figcaption class="cap">
+        <span><i style="background:#fff"></i>preuve postée</span>
+        <span><i style="background:#ffb5cf"></i>joker utilisé</span>
+        <span><i style="background:rgba(255,255,255,.16)"></i>pas encore</span>
+        <span>Illustration : un défi gainage de 30 jours, au jour 21</span>
+      </figcaption>
+    </figure>
+  </div>
+</header>
+
+<nav aria-label="Sections"><div class="scroll">
+  <a href="#probleme">Problème</a><a href="#solution">Solution</a><a href="#public">Public</a><a href="#sortie">Conditions de sortie</a><a href="#perimetre">Périmètre</a><a href="#vision">Vision</a><a href="#questions">Questions ouvertes</a>
+</div></nav>
+
+<section class="band" id="probleme">
+  <div class="in two">
+    <div>
+      <h2>WhatsApp n'est pas fait pour tenir un défi</h2>
+      <p>Quand des amis ou une famille se lancent un objectif commun (bouger tous les jours, dessiner, lire), ils s'organisent avec ce qu'ils ont sous la main, le plus souvent un groupe WhatsApp. Ça marche quelques jours.</p>
+      <p>Mais les preuves se perdent au milieu des autres messages, personne ne voit qui a participé ou non, et rien ne rassemble vraiment le groupe autour de l'objectif. La motivation retombe et le défi s'arrête sans fin claire.</p>
+    </div>
+    <div id="solution">
+      <h2>becap en fait un salon dédié à l'objectif</h2>
+      <p>Chaque jour, chacun poste une <b>preuve en photo ou vidéo</b> que tout le groupe voit, commente et à laquelle il réagit, et on en discute dans le <b>chat de groupe</b>. Les séries et les jokers donnent envie de ne pas lâcher. Le groupe se relance quand quelqu'un n'a pas encore posté.</p>
+      <p>À la fin, un <b>récap</b> (timelapse des preuves, statistiques, podium) récompense le défi et donne envie d'en lancer un autre. Et ce n'est pas qu'une app de sport : sport, dessin, lecture, ou tout autre objectif.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band sand" id="public">
+  <div class="in two">
+    <div>
+      <h2>Pour tout petit groupe de proches</h2>
+      <p>Amis ou famille, quel que soit le thème : quatre amis qui se lancent 30 jours de gainage, une famille qui s'impose 10 pages de lecture par jour, deux potes qui dessinent un croquis quotidien. Ce qu'ils veulent : ne pas lâcher, et voir que les autres tiennent aussi.</p>
+    </div>
+    <div>
+      <h3>Testeurs de la bêta</h3>
+      <p>Des personnes qui lancent des défis de types différents (sport, lecture, dessin, libre), pour éprouver chaque partie de l'app.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="sortie">
+  <div class="in">
+    <h2>On soumet à Apple quand ces trois conditions sont remplies</h2>
+    <div class="gate" id="gate"></div>
+  </div>
+</section>
+
+<section class="band sand" id="perimetre">
+  <div class="in">
+    <h2>Ce que livre la v1, et ce qu'elle laisse de côté</h2>
+    <div class="scope">
+      <div class="col">
+        <h3>La v1 livre</h3>
+        <ul>
+          <li>Connexion Apple ; création d'un défi depuis un modèle (sport/gainage, lecture, dessin + mot du jour) ou en mode libre ; invitation par lien ou code.</li>
+          <li>Preuve quotidienne en photo ou vidéo ; calendrier et fil du groupe ; réactions et commentaires ; chat de groupe ; séries, jokers et médailles.</li>
+          <li><span class="new">Nouveau :</span> le récap de fin de défi (timelapse, statistiques, podium, « partager », « relancer un défi »).</li>
+          <li><span class="new">Nouveau :</span> des notifications de pression sociale (« il reste 3 h », « tout le monde a posté sauf toi ») et un bouton pour relancer un ami en un geste.</li>
+          <li>Le socle pour sortir sereinement : sécurité des Cloud Functions et des règles Firestore, signalement et blocage d'un utilisateur, suppression de compte, un projet Firebase de dev séparé de la prod, un String Catalog pour les textes, des tests qui tournent.</li>
+        </ul>
+      </div>
+      <div class="col h">
+        <h3>Masqué par des flags</h3>
+        <p>Le code reste, désactivé :</p>
+        <ul><li>notation IA des photos</li><li>premium et paiements</li><li>défi nourriture</li></ul>
+      </div>
+      <div class="col h">
+        <h3>Pas construit</h3>
+        <ul><li>défis publics</li><li>fil de découverte</li><li>monétisation</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="vision">
+  <div class="in">
+    <h2>Si les groupes vont au bout, becap s'ouvre</h2>
+    <p>becap deviendrait un réseau social du progrès, où l'on partage ce qu'on apprend jour après jour. Le récap partageable de la v1 est le premier pas : c'est du contenu qui sort de l'app et la fait connaître.</p>
+    <div class="steps">
+      <div class="step now"><b>Groupes privés</b><small>v1 : défis entre proches</small></div>
+      <div class="step now"><b>Récap partageable</b><small>v1 : le défi sort de l'app</small></div>
+      <div class="step"><b>Défis publics</b><small>plus tard : des inconnus rejoignent</small></div>
+      <div class="step"><b>Fil de découverte</b><small>plus tard : on suit les progrès des autres</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sand" id="questions">
+  <div class="in">
+    <h2>Quatre questions pour le PRD</h2>
+    <p>Aucune ne bloque le brief.</p>
+    <ul class="q">
+      <li>Le défi photo avec un thème du jour entre-t-il en v1 ?</li>
+      <li>Quelles durées propose-t-on (7, 21, 30 jours, durée libre) ?</li>
+      <li>Série commune au groupe, ou seulement des séries individuelles ?</li>
+      <li>Mesure-t-on l'usage pendant la bêta (jours postés, défis terminés, défis relancés), pour savoir si l'app est « utile » ? Ce n'est pas une condition de sortie.</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="band"><div class="in">Source canonique : <code>_bmad-output/initiative-v1-app-store/brief-becap-v1/brief-becap-v1.md</code>, branche <code>release/v1</code>. Cette page en est une mise en forme.</div></footer>
+
+<script>
+{
+  const gate = [
+    {t:"Prête techniquement", l:["Aucun bug bloquant pendant deux semaines de bêta TestFlight.","Aucun crash sur le parcours principal : créer un défi, inviter, poster une preuve, discuter, voir le récap.","Le build et les tests passent."]},
+    {t:"Sécurisée", l:["Les Cloud Functions refusent tout appel non authentifié.","Les règles Firestore et Storage sont versionnées dans le repo et réservent les données d'un défi à ses membres.","Aucun secret dans le repo.","La bêta tourne sur le projet Firebase de dev, pas sur la prod."]},
+    {t:"Conforme Apple", l:["Signalement et blocage d'un utilisateur.","Suppression de compte.","L'app passe la validation Apple."]}
+  ];
+  document.getElementById('gate').innerHTML = gate.map(g => `<div class="card sand"><h3>${g.t}</h3><ul>${g.l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+  const people = [
+    {n:"Léa", s:"ppppppjpppppppppppppp"},
+    {n:"Tom", s:"pppppppppppppjppppppp"},
+    {n:"Sam", s:"pppjpppppppppppppppp"},
+    {n:"Inès", s:"ppppppppppppppppppppp"}
+  ];
+  document.getElementById('rows').innerHTML = people.map(p => {
+    const cells = Array.from({length:30}, (_, i) => {
+      const c = p.s[i];
+      if (i === 29) return '<span class="d r" title="Récap"></span>';
+      return `<span class="d${c === 'p' ? ' p' : c === 'j' ? ' j' : ''}"></span>`;
+    }).join('');
+    return `<div class="row"><span class="who">${p.n}</span><span class="days">${cells}</span></div>`;
+  }).join('');
+}
+</script>
+</body>
+</html>
